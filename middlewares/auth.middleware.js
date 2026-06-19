@@ -17,7 +17,10 @@ export const authMiddleware = (req, res, next) => {
             return res.status(401).json({ error: 'Token expirado', expiredAt: err.expiredAt });
         }
         if (err.name === 'JsonWebTokenError') {
-            return res.status(403).json({ error: 'Token inválido: firma o algoritmo incorrecto' });
+            return res.status(403).json({ error: 'Firma o algoritmo inválido', detail: err.message });
+        }
+        if (err.name === 'NotBeforeError') {
+            return res.status(403).json({ error: 'Token aún no válido', notBefore: err.date });
         }
         return res.status(403).json({ error: 'No autorizado' });
     }
