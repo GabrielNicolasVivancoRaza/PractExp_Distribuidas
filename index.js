@@ -1,4 +1,3 @@
-import "./instrument.js";
 import express from 'express';
 import * as Sentry from "@sentry/node";
 import { config } from './config/env.js';
